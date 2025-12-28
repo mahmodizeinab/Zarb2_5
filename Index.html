@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون جدول ضرب</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tahoma', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #FF6B9D 0%, #FFA500 100%);
+      height: 100%;
+      width: 100%;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    .quiz-container {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-auto;
+    }
+
+    .quiz-card {
+      background: #FFF9E6;
+      border-radius: 24px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .progress {
+      font-size: 18px;
+      color: #FF1493;
+      margin-bottom: 24px;
+      font-weight: bold;
+    }
+
+    .question-title {
+      font-size: 24px;
+      color: #FF6B9D;
+      margin-bottom: 32px;
+      font-weight: bold;
+    }
+
+    .question-text {
+      font-size: 48px;
+      color: #FF1493;
+      margin-bottom: 40px;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .answer-btn {
+      background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 24px;
+      font-size: 32px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-family: 'Tahoma', 'Arial', sans-serif;
+    }
+
+    .answer-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .answer-btn:active {
+      transform: translateY(-2px);
+    }
+
+    .answer-btn.correct {
+      background: linear-gradient(135deg, #56F000 0%, #00D9A3 100%);
+      animation: pulse 0.5s;
+    }
+
+    .answer-btn.wrong {
+      background: linear-gradient(135deg, #FF6B9D 0%, #FFC837 100%);
+      animation: shake 0.5s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .feedback {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 20px;
+      min-height: 40px;
+      color: #2d3748;
+    }
+
+    .feedback.correct {
+      color: #00C853;
+    }
+
+    .feedback.wrong {
+      color: #FF1744;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #FF6B9D 0%, #C71585 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 48px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-family: 'Tahoma', 'Arial', sans-serif;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .final-screen {
+      text-align: center;
+    }
+
+    .trophy {
+      font-size: 80px;
+      margin-bottom: 24px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .final-message {
+      font-size: 28px;
+      color: #FF1493;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+
+    .restart-btn {
+      background: linear-gradient(135deg, #FFD700 0%, #FF6B9D 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 48px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      margin-top: 32px;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-family: 'Tahoma', 'Arial', sans-serif;
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .welcome-screen {
+      text-align: center;
+    }
+
+    .welcome-title {
+      font-size: 28px;
+      color: #FF1493;
+      font-weight: bold;
+      margin-bottom: 24px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 16px;
+      font-size: 20px;
+      border: 3px solid #FF6B9D;
+      border-radius: 12px;
+      text-align: center;
+      font-family: 'Tahoma', 'Arial', sans-serif;
+      margin-bottom: 24px;
+      box-sizing: border-box;
+      background: #ffffff;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 48px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-family: 'Tahoma', 'Arial', sans-serif;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .score-display {
+      font-size: 20px;
+      color: #FF6B9D;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .designer-credit {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #FF6B9D;
+      font-style: italic;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="quiz-container">
+   <div class="quiz-card">
+    <div id="welcome-screen" class="welcome-screen">
+     <div class="welcome-title">
+      🌟 آزمون جدول ضرب 🌟
+     </div>
+     <div class="question-title">
+      لطفاً نام خود را وارد کنید:
+     </div><input type="text" id="student-name" class="name-input" placeholder="نام شما..." maxlength="30"> <button class="start-btn" id="start-btn">شروع آزمون</button>
+     <div class="designer-credit">
+      طراح: محمودی فر
+     </div>
+    </div>
+    <div id="quiz-content" class="hidden">
+     <div class="progress" id="progress">
+      سؤال 1 از 20
+     </div>
+     <div class="score-display" id="score-display">
+      نمره: ۰ از ۲۰
+     </div>
+     <div class="question-title" id="quiz-title">
+      آزمون جدول ضرب
+     </div>
+     <div class="question-text" id="question"></div>
+     <div class="answers" id="answers"></div>
+     <div class="feedback" id="feedback"></div><button class="next-btn hidden" id="next-btn">سؤال بعدی</button>
+    </div>
+    <div id="final-screen" class="final-screen hidden">
+     <div class="trophy">
+      🏆
+     </div>
+     <div class="final-message" id="final-message">
+      آفرین! تو قهرمان ضرب ۱ تا ۵ شدی 🏆
+     </div>
+     <div class="score-display" id="final-score"></div><button class="restart-btn" id="restart-btn">شروع دوباره</button>
+     <div class="designer-credit">
+      طراح: محمودی فر
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      quiz_title: "آزمون جدول ضرب",
+      correct_feedback: "آفرین! خیلی عالی 🌈⭐",
+      wrong_feedback: "اشکالی ندارد، دوباره امتحان کن 😊",
+      final_message: "آفرین! تو قهرمان ضرب ۱ تا ۵ شدی 🏆",
+      background_color: "#FF6B9D",
+      card_color: "#FFF9E6",
+      button_color: "#56CCF2",
+      text_color: "#FF1493",
+      font_family: "Tahoma"
+    };
+
+    let currentQuestion = 0;
+    let questions = [];
+    let score = 0;
+    let studentName = '';
+
+    const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toPersianNumber(num) {
+      return num.toString().split('').map(d => persianNumbers[parseInt(d)]).join('');
+    }
+
+    function generateQuestions() {
+      const allQuestions = [];
+      for (let i = 2; i <= 5; i++) {
+        for (let j = 2; j <= 5; j++) {
+          allQuestions.push({ num1: i, num2: j, answer: i * j });
+        }
+      }
+      
+      // Shuffle and pick 20 questions
+      for (let i = allQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allQuestions[i], allQuestions[j]] = [allQuestions[j], allQuestions[i]];
+      }
+      
+      return allQuestions.slice(0, 20);
+    }
+
+    function generateWrongAnswers(correctAnswer) {
+      const wrongAnswers = new Set();
+      
+      while (wrongAnswers.size < 3) {
+        const offset = Math.floor(Math.random() * 10) - 5;
+        const wrongAnswer = correctAnswer + offset;
+        if (wrongAnswer > 0 && wrongAnswer !== correctAnswer && wrongAnswer <= 25) {
+          wrongAnswers.add(wrongAnswer);
+        }
+      }
+      
+      return Array.from(wrongAnswers);
+    }
+
+    function displayQuestion() {
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const q = questions[currentQuestion];
+      
+      document.getElementById('progress').textContent = `سؤال ${toPersianNumber(currentQuestion + 1)} از ${toPersianNumber(20)}`;
+      document.getElementById('score-display').textContent = `نمره: ${toPersianNumber(score)} از ${toPersianNumber(20)}`;
+      document.getElementById('question').textContent = `${toPersianNumber(q.num1)} × ${toPersianNumber(q.num2)} = ؟`;
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('next-btn').classList.add('hidden');
+      
+      const wrongAnswers = generateWrongAnswers(q.answer);
+      const allAnswers = [q.answer, ...wrongAnswers];
+      
+      // Shuffle answers
+      for (let i = allAnswers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allAnswers[i], allAnswers[j]] = [allAnswers[j], allAnswers[i]];
+      }
+      
+      const answersContainer = document.getElementById('answers');
+      answersContainer.innerHTML = '';
+      
+      allAnswers.forEach(answer => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = toPersianNumber(answer);
+        btn.onclick = () => checkAnswer(answer, q.answer, btn);
+        answersContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, correct, button) {
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const feedback = document.getElementById('feedback');
+      const allButtons = document.querySelectorAll('.answer-btn');
+      
+      allButtons.forEach(btn => btn.disabled = true);
+      
+      if (selected === correct) {
+        score++; // Add point for correct answer
+        button.classList.add('correct');
+        feedback.textContent = config.correct_feedback || defaultConfig.correct_feedback;
+        feedback.className = 'feedback correct';
+        document.getElementById('score-display').textContent = `نمره: ${toPersianNumber(score)} از ${toPersianNumber(20)}`;
+      } else {
+        button.classList.add('wrong');
+        feedback.textContent = config.wrong_feedback || defaultConfig.wrong_feedback;
+        feedback.className = 'feedback wrong';
+        
+        // Highlight correct answer
+        allButtons.forEach(btn => {
+          if (btn.textContent === toPersianNumber(correct)) {
+            btn.classList.add('correct');
+          }
+        });
+      }
+      
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      
+      if (currentQuestion >= questions.length) {
+        showFinalScreen();
+      } else {
+        displayQuestion();
+      }
+    }
+
+    function showFinalScreen() {
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      document.getElementById('quiz-content').classList.add('hidden');
+      const finalScreen = document.getElementById('final-screen');
+      finalScreen.classList.remove('hidden');
+      
+      const percentage = (score / 20) * 100;
+      let message = '';
+      
+      if (percentage === 100) {
+        message = `${studentName} عزیز، عالی بود! 🌟 نمره کامل گرفتی!`;
+      } else if (percentage >= 80) {
+        message = `${studentName} عزیز، آفرین! خیلی خوب بود! 🎉`;
+      } else if (percentage >= 60) {
+        message = `${studentName} عزیز، خوب بود! می‌تونی بهتر شی! 💪`;
+      } else {
+        message = `${studentName} عزیز، تلاش خوبی بود! بیشتر تمرین کن! 📚`;
+      }
+      
+      document.getElementById('final-message').textContent = message;
+      document.getElementById('final-score').textContent = `نمره نهایی: ${toPersianNumber(score)} از ${toPersianNumber(20)}`;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      questions = generateQuestions();
+      document.getElementById('quiz-content').classList.remove('hidden');
+      document.getElementById('final-screen').classList.add('hidden');
+      displayQuestion();
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById('student-name');
+      studentName = nameInput.value.trim();
+      
+      if (studentName === '') {
+        nameInput.style.borderColor = '#e53e3e';
+        return;
+      }
+      
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('quiz-content').classList.remove('hidden');
+      displayQuestion();
+    }
+
+    document.getElementById('next-btn').addEventListener('click', nextQuestion);
+    document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+    document.getElementById('start-btn').addEventListener('click', startQuiz);
+    
+    document.getElementById('student-name').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        startQuiz();
+      }
+      document.getElementById('student-name').style.borderColor = '#FF6B9D';
+    });
+
+    async function onConfigChange(config) {
+      document.getElementById('quiz-title').textContent = config.quiz_title || defaultConfig.quiz_title;
+      
+      const container = document.querySelector('.quiz-container');
+      container.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, #FFA500 100%)`;
+      
+      const card = document.querySelector('.quiz-card');
+      card.style.background = config.card_color || defaultConfig.card_color;
+      
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Tahoma, Arial, sans-serif';
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["correct_feedback", config.correct_feedback || defaultConfig.correct_feedback],
+          ["wrong_feedback", config.wrong_feedback || defaultConfig.wrong_feedback],
+          ["final_message", config.final_message || defaultConfig.final_message]
+        ])
+      });
+    }
+
+    // Initialize quiz questions
+    questions = generateQuestions();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b4f51c012789250',t:'MTc2NjkwNjY4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
